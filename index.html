@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Achyut Venkatesh</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="ePortfolio of Achyut Venkatesh, Computer Engineering student at Georgia Tech: machine learning, signals, and hardware.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+</head>
+<body>
+<style>
+/* Layout: engineering-blueprint identity. Full-bleed cobalt blueprint band for the welcome (fine drafting grid, white line work),
+   then a clean light page where each section is a two-column spec sheet: sticky section title on the left, content on the right. */
+:root{
+  --bg:#f4f7fb; --panel:#ffffff; --fg:#0e1c36; --muted:#51617b; --line:#d5dfec;
+  --accent:#1c5bd0; --accent-soft:#e3ecfb; --trace:#0e3f97; --trace-soft:#eaf1fc;
+  --bp:#0f3a8f; --bp-deep:#0b2d70;
+  --display:"Sora",ui-sans-serif,system-ui,sans-serif;
+  --body:"Source Sans 3",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --nav-bg:rgba(255,255,255,.94);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a1120; --panel:#101a2d; --fg:#e7eef9; --muted:#9db0cb; --line:#22324e;
+  --accent:#6ea4ff; --accent-soft:#16284c; --trace:#a9caff; --trace-soft:#132442; --nav-bg:rgba(10,17,32,.94); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1120; --panel:#101a2d; --fg:#e7eef9; --muted:#9db0cb; --line:#22324e;
+  --accent:#6ea4ff; --accent-soft:#16284c; --trace:#a9caff; --trace-soft:#132442; --nav-bg:rgba(10,17,32,.94); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:18px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--nav-bg)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);line-height:1.18;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,2.6vw,1.9rem);font-weight:700}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0}
+.prose{max-width:66ch;display:grid;gap:1em}
+.label{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}
+.wrap{max-width:1180px;margin:0 auto}
+.full{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--nav-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:20px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font-family:var(--display);font-weight:700;white-space:nowrap}
+.mark{width:34px;height:34px;border:1.5px solid var(--accent);border-radius:6px;display:grid;place-items:center;font-family:var(--mono);font-size:.8rem;color:var(--accent);
+  background:linear-gradient(var(--accent-soft) 1px,transparent 1px) 0 0/6px 6px,linear-gradient(90deg,var(--accent-soft) 1px,transparent 1px) 0 0/6px 6px}
+.links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.links a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:600;padding:6px 11px;border-radius:6px}
+.links a:hover{color:var(--accent);background:var(--accent-soft)}
+.links a.li{color:var(--accent);border:1px solid var(--accent);margin-left:6px}
+
+/* blueprint hero (one fixed look in both themes) */
+section.hero{background-color:var(--bp);color:#fff;border-bottom:0;padding-block:64px 48px;
+  background-image:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px),
+  linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+  margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero > *{max-width:1180px;margin-inline:auto}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero .label{color:#a9c8ff}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:700;letter-spacing:-.025em;margin-top:6px}
+.hero .sub{font-family:var(--mono);font-size:.9rem;color:#cfe0ff;margin-top:12px}
+.hero .welcome{margin-top:22px;font-size:1.13rem;max-width:56ch;color:#eef4ff}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:6px;font-weight:600;font-size:.98rem;text-decoration:none;border:1.5px solid var(--line);color:var(--fg);background:var(--panel)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.hero .btn.primary{background:#fff;color:#0b2d70;border-color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.hero .btn:hover{border-color:#fff}
+.scope{border:1.5px solid rgba(255,255,255,.5);border-radius:4px;padding:14px;background:rgba(5,20,60,.35);position:relative}
+.scope::before,.scope::after{content:"";position:absolute;width:14px;height:14px;border-color:#fff;border-style:solid}
+.scope::before{top:-6px;left:-6px;border-width:2px 0 0 2px}.scope::after{bottom:-6px;right:-6px;border-width:0 2px 2px 0}
+.scope svg{display:block;width:100%;height:auto}
+.scope .s-grid{stroke:rgba(255,255,255,.18)}
+.scope .s-trace{stroke:#fff}
+.scope .s-trace2{stroke:#8fbaff}
+.scope .s-tm{fill:#cfe0ff}
+.scope figcaption{font-family:var(--mono);font-size:.74rem;color:#cfe0ff;margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;border-top:1.5px solid rgba(255,255,255,.4)}
+.fact{padding:16px 18px 4px 0;display:grid;gap:0;min-width:0}
+.fact + .fact{padding-left:18px;border-left:1px solid rgba(255,255,255,.22)}
+.fact b{font-family:var(--display);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.fact span{font-size:.9rem;color:#cfe0ff}
+
+/* spec-sheet sections */
+section{padding-block:72px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:230px minmax(0,1fr);column-gap:56px;row-gap:0}
+section > :not(.sec-head) + :not(.sec-head){margin-top:36px}
+section:last-of-type{border-bottom:0}
+section.hero{display:block}
+section > .sec-head{grid-column:1;grid-row:1 / span 4;align-self:start;position:sticky;top:96px;display:grid;gap:10px;margin:0;padding-top:4px;border-top:2px solid var(--fg)}
+section > :not(.sec-head){grid-column:2;min-width:0}
+.sec-head p.muted{font-size:.95rem}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:40px;align-items:start}
+.side{display:grid;gap:16px;border:1px solid var(--line);border-radius:6px;padding:18px;background:var(--panel)}
+.kv{display:grid;gap:12px;font-size:.95rem;margin:0}
+.kv div{display:grid;gap:0}
+.kv dt{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kv dd{margin:0;font-weight:600}
+
+/* entries */
+.entries{display:grid;gap:24px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:26px 28px}
+.entry.single{grid-template-columns:1fr}
+.entry-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.entry .meta{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.entry .role{color:var(--accent);font-weight:600;margin-top:2px}
+.entry .text{display:grid;gap:14px;min-width:0}
+.entry ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.entry li::marker{color:var(--accent)}
+.figs{display:grid;gap:16px;min-width:0;align-content:start}
+figure{margin:0}
+.diagram{background:var(--trace-soft);border:1px solid var(--line);border-radius:4px;padding:12px;overflow-x:auto;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:20px 20px;background-position:-1px -1px}
+.diagram svg{display:block;width:100%;height:auto;min-width:300px}
+figure figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:var(--mono);font-size:.74rem;padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--fg)}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.76rem;padding:4px 10px;border-radius:99px;border:1px solid var(--accent);color:var(--accent)}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+/* svg tokens */
+.s-box{fill:var(--panel);stroke:var(--muted);stroke-width:1.3}
+.s-hi{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8}
+.s-blue{fill:var(--panel);stroke:var(--accent);stroke-width:1.8}
+.s-wire{stroke:var(--fg);stroke-width:1.4;fill:none}
+.s-arrow{fill:var(--fg)}
+.s-t{fill:var(--fg);font-family:var(--body);font-size:13.5px}
+.s-tb{fill:var(--fg);font-family:var(--display);font-weight:600;font-size:13.5px}
+.s-tm{fill:var(--muted);font-family:var(--mono);font-size:11px}
+.s-grid{stroke:var(--line);stroke-width:1}
+.s-trace{stroke:var(--accent);stroke-width:2.2;fill:none}
+.s-trace2{stroke:var(--muted);stroke-width:2;fill:none}
+.s-bar{fill:var(--accent)}
+.s-bar2{fill:var(--trace)}
+
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.skill-col{display:grid;gap:10px;align-content:start}
+.skill-col h3{font-size:1rem}
+.goals-grid{display:grid;gap:36px}
+
+.resume-grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:40px;align-items:start}
+.resume-img{display:block;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(14,28,54,.14)}
+.resume-img img{display:block;width:100%;height:auto}
+
+.contact-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.contact-card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:grid;gap:4px;min-width:0}
+.contact-card .v{font-weight:600;overflow-wrap:anywhere}
+footer{padding-block:28px 40px;font-size:.85rem;color:var(--muted);font-family:var(--mono);border-top:1px solid var(--line)}
+
+@media (max-width:1100px){.entry{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr}}
+@media (max-width:860px){
+  section{grid-template-columns:1fr;padding-block:52px}
+  section > .sec-head{grid-column:1;grid-row:auto;position:static}
+  section > :not(.sec-head){grid-column:1}
+  .hero-grid,.resume-grid{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .fact:nth-child(3){padding-left:0;border-left:0}
+  .skills{grid-template-columns:1fr}
+  .entry{padding:20px}
+}
+@media (max-width:640px){
+  .topbar-inner{flex-direction:column;gap:4px;padding-block:8px}
+  .links{margin-left:0;justify-content:center}
+  .links a{padding:4px 8px;font-size:.9rem}
+  .brand{display:none}
+}
+</style>
+
+<header class="topbar full">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">AV</span>Achyut Venkatesh</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#goals">Career Goals</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+      <a class="li" href="https://www.linkedin.com/in/achyut-venkatesh-b8b32531b" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="top">
+
+<!-- WELCOME -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="label">Computer Engineering · Georgia Tech · Class of 2028</p>
+      <h1>Achyut Venkatesh</h1>
+      <p class="sub">Machine learning · Signal processing · Computing hardware</p>
+      <p class="welcome">Welcome! I am a Computer Engineering student at Georgia Tech who builds machine learning systems and wants to understand them all the way down to the signals and hardware they run on. I have trained computer vision models on real wildlife data, built parts of an automated machine learning platform as an intern, and tested enterprise billing software at Oracle. This site collects my projects, my experience, and my plan for where I am headed next.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="Venkatesh_Achyut_Resume.pdf" target="_blank" rel="noopener">View resume (PDF)</a>
+        <a class="btn" href="https://www.linkedin.com/in/achyut-venkatesh-b8b32531b" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <figure class="scope">
+      <svg viewBox="0 0 420 260" role="img" aria-label="A noisy input signal and the clean signal recovered after filtering, drawn like an oscilloscope trace">
+        <g class="s-grid">
+          <line x1="20" y1="20" x2="20" y2="240"/><line x1="100" y1="20" x2="100" y2="240"/><line x1="180" y1="20" x2="180" y2="240"/><line x1="260" y1="20" x2="260" y2="240"/><line x1="340" y1="20" x2="340" y2="240"/><line x1="400" y1="20" x2="400" y2="240"/>
+          <line x1="20" y1="20" x2="400" y2="20"/><line x1="20" y1="75" x2="400" y2="75"/><line x1="20" y1="130" x2="400" y2="130"/><line x1="20" y1="185" x2="400" y2="185"/><line x1="20" y1="240" x2="400" y2="240"/>
+        </g>
+        <path id="noisy" class="s-trace2" d=""/>
+        <path id="clean" class="s-trace" d=""/>
+        <text x="28" y="40" class="s-tm">CH1  input x[n]</text>
+        <text x="28" y="230" class="s-tm">CH2  filtered y[n]</text>
+      </svg>
+      <figcaption><span>Signal in, information out</span><span>2 ms/div</span></figcaption>
+    </figure>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>4.00</b><span>GPA at Georgia Tech</span></div>
+    <div class="fact"><b>2</b><span>Industry internships</span></div>
+    <div class="fact"><b>16,000+</b><span>Images used to train my CNN</span></div>
+    <div class="fact"><b>May 2028</b><span>Expected graduation</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-head"><p class="label">About me</p><h2>From camera traps to circuits</h2></div>
+  <div class="about-grid">
+    <div class="prose">
+      <p>My path into engineering started with a question about animals. In 2023, I began working on a research project with a Stanford PhD student on how artificial intelligence could support wildlife conservation. Researchers place camera traps in the wild that take thousands of photos, and someone has to sort through every one of them to record which animals appeared. I wanted to know whether a computer could do that sorting instead.</p>
+      <p>Over the next several months, I built and trained convolutional neural networks on more than 16,000 real camera trap images. I compared architectures, tuned hyperparameters, and redesigned the training pipeline so it could run in under eight hours on a single laptop. The final model identified eight species with 86.27% overall accuracy, and four of those species scored above 90%. The project taught me that the interesting work happens in the details: how you set up an experiment, how you read the results honestly, and where a model succeeds or fails.</p>
+      <p>I also wanted to see how software gets built in industry. From June 2024 to June 2025, I worked as a Software/Systems Intern at Oracle in Alpharetta, Georgia. I created and carried out the testing procedure for an improved billing and payment system between Forsyth Data Services and Sawnee EMC, and I managed a testing team of five people. That experience showed me that clear communication and careful testing matter just as much as writing the code itself.</p>
+      <p>This past summer, I joined ChainSys as a Machine Learning Platform Intern. I built Python modules for an automated machine learning platform, including data drift monitoring, automated feature engineering, hyperparameter tuning with Optuna, and retraining logic. I also used the OpenAI API to generate plain-language explanations of model results so that non-technical users could understand them.</p>
+      <p>Now at Georgia Tech, I am studying Computer Engineering with two threads: Computing Hardware &amp; Emerging Architecture, and Signal &amp; Information Processing. I chose that pairing on purpose. Every machine learning model depends on the signals that feed it and the hardware that runs it, and I want to understand both sides. I am a Zell Miller Scholar, and I have received the Gold Presidential Award for Volunteering.</p>
+    </div>
+    <aside class="side">
+      <dl class="kv">
+        <div><dt>Major</dt><dd>B.S. Computer Engineering</dd></div>
+        <div><dt>Threads</dt><dd>Computing Hardware &amp; Emerging Architecture; Signal &amp; Information Processing</dd></div>
+        <div><dt>Based in</dt><dd>Atlanta, Georgia</dd></div>
+        <div><dt>Looking for</dt><dd>Summer 2027 internships in AI, machine learning, and data</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-head"><p class="label">Experience</p><h2>Where I have worked</h2></div>
+  <div class="entries">
+
+    <article class="entry">
+      <div class="text">
+        <div>
+          <div class="entry-head"><h3>ChainSys</h3><span class="meta">May 2026 – Aug 2026 · Remote</span></div>
+          <p class="role">Machine Learning Platform Intern</p>
+        </div>
+        <ul>
+          <li>Built Python and scikit-learn modules for an automated machine learning platform, including data drift monitoring, automated feature engineering, Optuna hyperparameter tuning, retraining trigger logic, and ensemble modeling.</li>
+          <li>Evaluated models on precision, recall, and F1 instead of accuracy alone. One demo model reached 1.00 precision, 0.93 recall, and 0.97 F1.</li>
+          <li>Extended the platform to time-series forecasting and unsupervised clustering, and used the OpenAI API to explain model results in plain language.</li>
+          <li>Delivered a packaged prototype with a GitHub codebase, documentation, demo guide, and video walkthrough.</li>
+        </ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Optuna</span><span class="tag">MLflow</span><span class="tag">Evidently AI</span><span class="tag">FastAPI</span><span class="tag">OpenAI API</span></div>
+      </div>
+      <div class="figs">
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 440 250" role="img" aria-label="Pipeline: dataset, drift check, feature engineering, Optuna tuning, model, then plain-language explanation; drift detected triggers retraining">
+              <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-arrow"/></marker></defs>
+              <rect x="10" y="20" width="120" height="50" rx="8" class="s-box"/><text x="70" y="50" text-anchor="middle" class="s-tb">New data</text>
+              <rect x="160" y="20" width="120" height="50" rx="8" class="s-blue"/><text x="220" y="42" text-anchor="middle" class="s-tb">Drift check</text><text x="220" y="59" text-anchor="middle" class="s-tm">Evidently AI</text>
+              <rect x="310" y="20" width="120" height="50" rx="8" class="s-box"/><text x="370" y="42" text-anchor="middle" class="s-tb">Features</text><text x="370" y="59" text-anchor="middle" class="s-tm">auto-engineered</text>
+              <rect x="310" y="110" width="120" height="50" rx="8" class="s-box"/><text x="370" y="132" text-anchor="middle" class="s-tb">Tuning</text><text x="370" y="149" text-anchor="middle" class="s-tm">Optuna</text>
+              <rect x="160" y="110" width="120" height="50" rx="8" class="s-blue"/><text x="220" y="132" text-anchor="middle" class="s-tb">Model</text><text x="220" y="149" text-anchor="middle" class="s-tm">ensemble · MLflow</text>
+              <rect x="10" y="110" width="120" height="50" rx="8" class="s-hi"/><text x="70" y="132" text-anchor="middle" class="s-tb">Explanation</text><text x="70" y="149" text-anchor="middle" class="s-tm">OpenAI API</text>
+              <path d="M130 45 H156" class="s-wire" marker-end="url(#ah)"/>
+              <path d="M280 45 H306" class="s-wire" marker-end="url(#ah)"/>
+              <path d="M370 70 V106" class="s-wire" marker-end="url(#ah)"/>
+              <path d="M310 135 H284" class="s-wire" marker-end="url(#ah)"/>
+              <path d="M160 135 H134" class="s-wire" marker-end="url(#ah)"/>
+              <path d="M220 70 V88 H70 V196 H220 V164" class="s-wire" stroke-dasharray="5 4" fill="none"/>
+              <path d="M220 196 V166" class="s-wire" marker-end="url(#ah)" stroke-dasharray="5 4"/>
+              <text x="78" y="214" class="s-tm">drift detected → retraining trigger</text>
+            </svg>
+          </div>
+          <figcaption>How the platform modules I built fit together.</figcaption>
+        </figure>
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 440 180" role="img" aria-label="Bar chart of one demo model: precision 1.00, recall 0.93, F1 0.97">
+              <g class="s-grid"><line x1="90" y1="20" x2="90" y2="150"/><line x1="402" y1="20" x2="402" y2="150"/><line x1="246" y1="20" x2="246" y2="150"/></g>
+              <text x="90" y="168" text-anchor="middle" class="s-tm">0.0</text><text x="246" y="168" text-anchor="middle" class="s-tm">0.5</text><text x="402" y="168" text-anchor="middle" class="s-tm">1.0</text>
+              <text x="80" y="47" text-anchor="end" class="s-t">Precision</text><rect x="90" y="30" width="312" height="24" rx="3" class="s-bar"/><text x="396" y="47" text-anchor="end" class="s-tm" style="fill:var(--bg)">1.00</text>
+              <text x="80" y="89" text-anchor="end" class="s-t">Recall</text><rect x="90" y="72" width="290.2" height="24" rx="3" class="s-bar"/><text x="374" y="89" text-anchor="end" class="s-tm" style="fill:var(--bg)">0.93</text>
+              <text x="80" y="131" text-anchor="end" class="s-t">F1</text><rect x="90" y="114" width="302.6" height="24" rx="3" class="s-bar2"/><text x="386" y="131" text-anchor="end" class="s-tm" style="fill:var(--bg)">0.97</text>
+            </svg>
+          </div>
+          <figcaption>Results for one demo classification model.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="entry single">
+      <div class="text">
+        <div>
+          <div class="entry-head"><h3>Oracle</h3><span class="meta">June 2024 – June 2025 · Alpharetta, GA</span></div>
+          <p class="role">Software/Systems Intern</p>
+        </div>
+        <ul>
+          <li>Created and executed the testing procedure for an improved system between Forsyth Data Services (FDS) and Sawnee EMC using Oracle Cloud Infrastructure (OCI), Oracle APEX, and SQL.</li>
+          <li>Developed a system to streamline billing, payment tracking, and customer management while analyzing customer payment data to identify behaviors and risks.</li>
+          <li>Managed a testing team of 5+ members, coordinating workflow and tracking progress.</li>
+        </ul>
+        <div class="tags"><span class="tag">SQL</span><span class="tag">Oracle APEX</span><span class="tag">OCI</span><span class="tag">Software testing</span><span class="tag">Team leadership</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-head"><p class="label">Technical projects</p><h2>Things I have built</h2></div>
+  <div class="entries">
+
+    <article class="entry">
+      <div class="text">
+        <div>
+          <div class="entry-head"><h3>Discovery Project: Robot Car</h3><span class="status">In progress · Fall 2026</span></div>
+          <p class="role">ECE Discovery Project</p>
+        </div>
+        <p>For my Discovery Project this semester, I am designing and building a robot car. I have ordered the parts and am now moving into assembly and programming. This feature will be completed before the Discovery Project Showcase with a full write-up covering the problem, the design process, and the results, along with photos and video I take of the car.</p>
+      </div>
+      <div class="figs">
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 440 150" role="img" aria-label="Project timeline: plan, order parts, build, program and test, showcase. The project is currently between ordering parts and building.">
+              <line x1="40" y1="70" x2="400" y2="70" class="s-wire"/>
+              <line x1="40" y1="70" x2="175" y2="70" style="stroke:var(--accent);stroke-width:3"/>
+              <circle cx="40" cy="70" r="9" class="s-hi"/><circle cx="130" cy="70" r="9" class="s-hi"/><circle cx="220" cy="70" r="9" class="s-box"/><circle cx="310" cy="70" r="9" class="s-box"/><circle cx="400" cy="70" r="9" class="s-box"/>
+              <text x="40" y="104" text-anchor="middle" class="s-t">Plan</text><text x="130" y="104" text-anchor="middle" class="s-t">Order parts</text><text x="220" y="104" text-anchor="middle" class="s-t">Build</text><text x="310" y="104" text-anchor="middle" class="s-t">Program &amp; test</text><text x="400" y="104" text-anchor="middle" class="s-t">Showcase</text>
+              <text x="175" y="44" text-anchor="middle" class="s-tm">we are here</text><path d="M175 50 V60" class="s-wire"/>
+            </svg>
+          </div>
+          <figcaption>Project progress so far.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="text">
+        <div>
+          <div class="entry-head"><h3>Wildlife Species Detection AI Model</h3><span class="meta">Sep 2023 – Mar 2024</span></div>
+          <p class="role">Computer vision research with a Stanford PhD student</p>
+        </div>
+        <p><strong>The problem.</strong> Camera traps produce thousands of wildlife photos, and sorting them by species takes researchers a long time.</p>
+        <p><strong>The process.</strong> I built a convolutional neural network in TensorFlow, compared several architectures, and tuned hyperparameters to improve accuracy. I also designed a lightweight training pipeline so the model could train in under eight hours on a single laptop.</p>
+        <p><strong>The outcome.</strong> The model identified 8 animal species from 16,000+ real-world camera trap images with 86.27% overall accuracy, with 4 species above 90%.</p>
+        <div class="tags"><span class="tag">TensorFlow</span><span class="tag">CNNs</span><span class="tag">Python</span><span class="tag">Hyperparameter tuning</span></div>
+      </div>
+      <div class="figs">
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 440 210" role="img" aria-label="Camera trap image goes through convolution and pooling layers, then a classifier outputs one of 8 species. Overall accuracy 86.27 percent.">
+              <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-arrow"/></marker></defs>
+              <rect x="12" y="40" width="80" height="80" rx="6" class="s-box"/>
+              <path d="M22 110 L45 78 L60 96 L72 82 L84 110 Z" class="s-blue"/><circle cx="72" cy="58" r="8" class="s-hi"/>
+              <text x="52" y="140" text-anchor="middle" class="s-tm">photo</text>
+              <path d="M96 80 H120" class="s-wire" marker-end="url(#ah2)"/>
+              <rect x="126" y="34" width="22" height="92" rx="3" class="s-blue"/><rect x="154" y="44" width="20" height="72" rx="3" class="s-blue"/><rect x="180" y="54" width="18" height="52" rx="3" class="s-blue"/><rect x="204" y="62" width="16" height="36" rx="3" class="s-blue"/>
+              <text x="173" y="140" text-anchor="middle" class="s-tm">CNN layers</text>
+              <path d="M226 80 H250" class="s-wire" marker-end="url(#ah2)"/>
+              <g><circle cx="268" cy="44" r="6" class="s-box"/><circle cx="268" cy="62" r="6" class="s-box"/><circle cx="268" cy="80" r="6" class="s-hi"/><circle cx="268" cy="98" r="6" class="s-box"/><circle cx="268" cy="116" r="6" class="s-box"/></g>
+              <text x="268" y="140" text-anchor="middle" class="s-tm">output</text>
+              <path d="M280 80 H304" class="s-wire" marker-end="url(#ah2)"/>
+              <rect x="310" y="50" width="118" height="60" rx="8" class="s-hi"/><text x="369" y="76" text-anchor="middle" class="s-tb">1 of 8 species</text><text x="369" y="94" text-anchor="middle" class="s-tm">prediction</text>
+              <line x1="12" y1="168" x2="428" y2="168" class="s-grid"/>
+              <rect x="12" y="160" width="358.9" height="16" rx="3" class="s-bar"/>
+              <text x="12" y="198" class="s-tm">overall accuracy</text><text x="428" y="198" text-anchor="end" class="s-tb">86.27%</text>
+            </svg>
+          </div>
+          <figcaption>How the model turns a camera trap photo into a species label.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="text">
+        <div>
+          <div class="entry-head"><h3>Earthquake Monitoring &amp; Visualization App</h3><span class="meta">Nov 2025 – Dec 2025</span></div>
+          <p class="role">Java · JavaFX · REST APIs</p>
+        </div>
+        <p><strong>The problem.</strong> I wanted a simple way to type in any place and see recent earthquake activity around it.</p>
+        <p><strong>The process.</strong> I connected two REST APIs: one turns a typed location into geographic coordinates, and the other returns earthquake events near those coordinates. I built an interactive JavaFX interface where the user enters a location, adjusts the search radius, and queries events in real time.</p>
+        <p><strong>The outcome.</strong> The app returns magnitudes, event counts, and summaries of nearby activity. Error handling and fallback messages keep it working when an API fails, a location is invalid, or the network drops.</p>
+        <div class="tags"><span class="tag">Java</span><span class="tag">JavaFX</span><span class="tag">REST APIs</span><span class="tag">Error handling</span></div>
+      </div>
+      <div class="figs">
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 440 200" role="img" aria-label="App architecture: JavaFX interface sends location to a geocoding API, receives coordinates, queries an earthquake API, and displays magnitudes and counts">
+              <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-arrow"/></marker></defs>
+              <rect x="12" y="60" width="130" height="80" rx="8" class="s-hi"/><text x="77" y="92" text-anchor="middle" class="s-tb">JavaFX UI</text><text x="77" y="110" text-anchor="middle" class="s-tm">location + radius</text>
+              <rect x="290" y="14" width="138" height="56" rx="8" class="s-blue"/><text x="359" y="38" text-anchor="middle" class="s-tb">Geocoding API</text><text x="359" y="56" text-anchor="middle" class="s-tm">place → lat, lon</text>
+              <rect x="290" y="130" width="138" height="56" rx="8" class="s-blue"/><text x="359" y="154" text-anchor="middle" class="s-tb">Earthquake API</text><text x="359" y="172" text-anchor="middle" class="s-tm">events near lat, lon</text>
+              <path d="M142 78 H210 V42 H286" class="s-wire" marker-end="url(#ah3)"/>
+              <path d="M359 70 V126" class="s-wire" marker-end="url(#ah3)"/><text x="366" y="102" class="s-tm">coords</text>
+              <path d="M286 158 H210 V122 H146" class="s-wire" marker-end="url(#ah3)"/>
+              <text x="160" y="36" class="s-tm">query</text><text x="160" y="146" class="s-tm">magnitudes, counts</text>
+            </svg>
+          </div>
+          <figcaption>How the app's two APIs work together.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="skills">
+    <div class="skill-col"><h3>Programming &amp; tools</h3><div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">AWS</span><span class="tag">Git</span><span class="tag">Unix command line</span></div></div>
+    <div class="skill-col"><h3>Machine learning &amp; data</h3><div class="tags"><span class="tag">scikit-learn</span><span class="tag">TensorFlow</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Optuna</span><span class="tag">MLflow</span><span class="tag">Evidently AI</span><span class="tag">OpenAI API</span><span class="tag">Jupyter</span></div></div>
+    <div class="skill-col"><h3>Hardware</h3><div class="tags"><span class="tag">Circuit design</span><span class="tag">Logic design</span><span class="tag">Multisim</span><span class="tag">Soldering</span><span class="tag">Multimeters</span></div></div>
+  </div>
+</section>
+
+<!-- CAREER GOALS -->
+<section id="goals">
+  <div class="sec-head"><p class="label">Career goals</p><h2>Where I am headed</h2></div>
+  <div class="goals-grid">
+    <div class="prose">
+      <p>My long-term goal is to become a machine learning engineer who builds AI systems that are fast, efficient, and reliable in the real world. Many of the most exciting uses of AI, from wildlife cameras to robots, depend on processing signals from the physical world and running models on limited hardware. I want to be the kind of engineer who understands the whole path, from the raw signal, to the model, to the chip it runs on.</p>
+      <p><strong>Building the foundation.</strong> In Spring 2027, I am taking Digital Design Lab (ECE 2031), Programming for Hardware/Software Systems (ECE 2035), Introduction to Signal Processing (ECE 2026), and Statistics and Applications (ISYE 3770). Together they give me the core tools of my two threads: digital hardware, low-level programming, signals, and the probability and statistics behind machine learning.</p>
+      <p><strong>Gaining experience.</strong> This year I am applying for Summer 2027 internships in AI, machine learning, and data. My goal is to work on a production machine learning team and build on what I learned at ChainSys. I am also finishing my Discovery Project robot car, which gives me hands-on experience combining hardware and software.</p>
+      <p><strong>Going deeper.</strong> From 2027 to 2028, I will take upper-level courses in machine learning, digital signal processing, and computer architecture through my threads. I plan to keep adding projects to this portfolio that connect these areas.</p>
+      <p><strong>After graduation.</strong> After graduating in May 2028, I want to start my career as a machine learning engineer, working on systems where models meet real-world signals and hardware.</p>
+    </div>
+    <figure>
+      <div class="diagram">
+        <svg viewBox="-30 0 950 190" role="img" aria-label="Roadmap: June 2026 start at Georgia Tech; Spring 2027 core ECE courses; Summer 2027 AI and ML internship; 2027 to 2028 thread courses in hardware and signals; May 2028 graduate; then machine learning engineer">
+          <line x1="40" y1="80" x2="860" y2="80" class="s-wire"/>
+          <line x1="40" y1="80" x2="204" y2="80" style="stroke:var(--accent);stroke-width:3"/>
+          <g>
+            <circle cx="40" cy="80" r="10" class="s-hi"/><circle cx="204" cy="80" r="10" class="s-box"/><circle cx="368" cy="80" r="10" class="s-box"/><circle cx="532" cy="80" r="10" class="s-box"/><circle cx="696" cy="80" r="10" class="s-box"/><circle cx="860" cy="80" r="12" class="s-blue"/>
+          </g>
+          <text x="40" y="50" text-anchor="middle" class="s-tm">JUN 2026</text><text x="204" y="50" text-anchor="middle" class="s-tm">SPRING 2027</text><text x="368" y="50" text-anchor="middle" class="s-tm">SUMMER 2027</text><text x="532" y="50" text-anchor="middle" class="s-tm">2027–2028</text><text x="696" y="50" text-anchor="middle" class="s-tm">MAY 2028</text><text x="856" y="50" text-anchor="end" class="s-tm">NEXT</text>
+          <text x="40" y="118" text-anchor="middle" class="s-tb">Start at</text><text x="40" y="136" text-anchor="middle" class="s-tb">Georgia Tech</text>
+          <text x="204" y="118" text-anchor="middle" class="s-tb">Core ECE</text><text x="204" y="136" text-anchor="middle" class="s-t">2031 · 2035 · 2026</text><text x="204" y="154" text-anchor="middle" class="s-t">ISYE 3770</text>
+          <text x="368" y="118" text-anchor="middle" class="s-tb">AI / ML</text><text x="368" y="136" text-anchor="middle" class="s-tb">internship</text>
+          <text x="532" y="118" text-anchor="middle" class="s-tb">Thread courses</text><text x="532" y="136" text-anchor="middle" class="s-t">hardware + signals</text>
+          <text x="696" y="118" text-anchor="middle" class="s-tb">Graduate</text><text x="696" y="136" text-anchor="middle" class="s-t">B.S. CmpE</text>
+          <text x="856" y="118" text-anchor="end" class="s-tb">ML engineer</text>
+        </svg>
+      </div>
+      <figcaption>My roadmap from now through graduation.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="sec-head"><p class="label">Resume</p><h2>My resume</h2></div>
+  <div class="resume-grid">
+    <a class="resume-img" href="Venkatesh_Achyut_Resume.pdf" target="_blank" rel="noopener" aria-label="Open my resume as a PDF">
+      <img src="resume.png" alt="Preview of Achyut Venkatesh's one-page resume" width="1275" height="1650" loading="lazy">
+    </a>
+    <div class="prose">
+      <p>My one-page resume covers my education, internships at ChainSys and Oracle, my projects, my research, and my technical skills. Click the preview or use the button below to open the full PDF, where you can view, download, or print it.</p>
+      <div class="cta"><a class="btn primary" href="Venkatesh_Achyut_Resume.pdf" target="_blank" rel="noopener">Open resume (PDF)</a></div>
+      <dl class="kv" style="margin-top:12px">
+        <div><dt>Education</dt><dd>Georgia Institute of Technology, B.S. Computer Engineering, expected May 2028</dd></div>
+        <div><dt>Honors</dt><dd>Zell Miller Scholarship · UGA Certificate of Merit · Gold Presidential Award for Volunteering</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-head"><p class="label">Contact</p><h2>Let's connect</h2><p class="muted">I am always happy to talk about internships, research, or projects.</p></div>
+  <div class="contact-row">
+    <div class="contact-card"><span class="label">Email</span><span class="v">achyutven@gmail.com</span></div>
+    <div class="contact-card"><span class="label">GitHub</span><a class="v" href="https://github.com/achyutven" target="_blank" rel="noopener">github.com/achyutven</a></div>
+    <div class="contact-card"><span class="label">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/achyut-venkatesh-b8b32531b" target="_blank" rel="noopener">linkedin.com/in/achyut-venkatesh</a></div>
+    <div class="contact-card"><span class="label">Location</span><span class="v">Atlanta, Georgia</span></div>
+  </div>
+</section>
+
+<footer>© 2026 Achyut Venkatesh · Last updated November 2026</footer>
+</main>
+
+<script>
+(function(){
+  // Draw the oscilloscope traces: a noisy input and its smoothed output.
+  var W0=20,W1=400, n=190, noisy='', clean='';
+  var seed=7; function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647-.5}
+  for(var i=0;i<=n;i++){
+    var x=W0+(W1-W0)*i/n, t=i/n*4*Math.PI;
+    var s=Math.sin(t)+.35*Math.sin(3*t);
+    var yN=75+s*-30+rnd()*26;
+    var yC=185+s*-32;
+    noisy+=(i?'L':'M')+x.toFixed(1)+' '+yN.toFixed(1);
+    clean+=(i?'L':'M')+x.toFixed(1)+' '+yC.toFixed(1);
+  }
+  document.getElementById('noisy').setAttribute('d',noisy);
+  document.getElementById('clean').setAttribute('d',clean);
+})();
+</script>
+
+</body>
+</html>
