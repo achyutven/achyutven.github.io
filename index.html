@@ -179,6 +179,32 @@ footer{padding-block:28px 40px;font-size:.85rem;color:var(--muted);font-family:v
   .links a{padding:4px 8px;font-size:.9rem}
   .brand{display:none}
 }
+
+/* discovery feature */
+.disc{display:grid;gap:32px;min-width:0}
+.diagram svg.wide{min-width:640px}
+.disc > *{min-width:0;max-width:100%}
+@media (max-width:860px){section#discovery > .disc{margin-top:28px}}
+.disc h3{font-size:1.25rem;margin-bottom:2px}
+.gestures{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.g{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:grid;gap:2px;min-width:0}
+.g b{font-family:var(--display);font-size:.98rem}
+.g span{font-size:.88rem;color:var(--muted)}
+.idea-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start}
+.photo{min-width:0}
+.photo img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);background:#fff}
+.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+@media (max-width:1000px){.idea-grid{grid-template-columns:1fr}.idea-grid .photo{max-width:420px}}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.shots figure{margin:0;min-width:0}
+.shots img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line)}
+.shots figcaption{font-size:.82rem;color:var(--muted);margin-top:6px}
+@media (max-width:860px){.shots{grid-template-columns:1fr}}
+ul.plain{margin:0;padding-left:1.1em;display:grid;gap:10px}
+ul.plain li::marker{color:var(--accent)}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.photos img,.photos video{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line)}
+@media (max-width:860px){.gestures{grid-template-columns:repeat(2,minmax(0,1fr))}.photos{grid-template-columns:1fr}}
 </style>
 
 <header class="topbar full">
@@ -187,6 +213,7 @@ footer{padding-block:28px 40px;font-size:.85rem;color:var(--muted);font-family:v
     <nav class="links" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
+      <a href="#discovery">Discovery Project</a>
       <a href="#projects">Projects</a>
       <a href="#goals">Career Goals</a>
       <a href="#resume">Resume</a>
@@ -238,9 +265,9 @@ footer{padding-block:28px 40px;font-size:.85rem;color:var(--muted);font-family:v
   <div class="sec-head"><p class="label">About me</p><h2>From camera traps to circuits</h2></div>
   <div class="about-grid">
     <div class="prose">
-      <p>My path into engineering started with a question about animals. In 2023, I began working on a research project with a Stanford PhD student on how artificial intelligence could support wildlife conservation. Researchers place camera traps in the wild that take thousands of photos, and someone has to sort through every one of them to record which animals appeared. I wanted to know whether a computer could do that sorting instead.</p>
+      <p>One of the projects that shaped my path in engineering started with a question about animals. In fall 2025, I began working on a research project with a Stanford PhD student on how artificial intelligence could support wildlife conservation. Researchers place camera traps in the wild that take thousands of photos, and someone has to sort through every one of them to record which animals appeared. I wanted to know whether a computer could do that sorting instead.</p>
       <p>Over the next several months, I built and trained convolutional neural networks on more than 16,000 real camera trap images. I compared architectures, tuned hyperparameters, and redesigned the training pipeline so it could run in under eight hours on a single laptop. The final model identified eight species with 86.27% overall accuracy, and four of those species scored above 90%. The project taught me that the interesting work happens in the details: how you set up an experiment, how you read the results honestly, and where a model succeeds or fails.</p>
-      <p>I also wanted to see how software gets built in industry. From June 2024 to June 2025, I worked as a Software/Systems Intern at Oracle in Alpharetta, Georgia. I created and carried out the testing procedure for an improved billing and payment system between Forsyth Data Services and Sawnee EMC, and I managed a testing team of five people. That experience showed me that clear communication and careful testing matter just as much as writing the code itself.</p>
+      <p>I had also seen how software gets built in industry. From June 2024 to June 2025, I worked as a Software/Systems Intern at Oracle in Alpharetta, Georgia. I created and carried out the testing procedure for an improved billing and payment system between Forsyth Data Services and Sawnee EMC, and I managed a testing team of five people. That experience showed me that clear communication and careful testing matter just as much as writing the code itself.</p>
       <p>This past summer, I joined ChainSys as a Machine Learning Platform Intern. I built Python modules for an automated machine learning platform, including data drift monitoring, automated feature engineering, hyperparameter tuning with Optuna, and retraining logic. I also used the OpenAI API to generate plain-language explanations of model results so that non-technical users could understand them.</p>
       <p>Now at Georgia Tech, I am studying Computer Engineering with two threads: Computing Hardware &amp; Emerging Architecture, and Signal &amp; Information Processing. I chose that pairing on purpose. Every machine learning model depends on the signals that feed it and the hardware that runs it, and I want to understand both sides. I am a Zell Miller Scholar, and I have received the Gold Presidential Award for Volunteering.</p>
     </div>
@@ -331,6 +358,119 @@ footer{padding-block:28px 40px;font-size:.85rem;color:var(--muted);font-family:v
 </section>
 
 <!-- PROJECTS -->
+<section id="discovery">
+  <div class="sec-head"><p class="label">Discovery Project · Fall 2026</p><h2>Gesture-Controlled Robot Car</h2><p class="muted">ECE 1100 Discovery Project: a robot car I drive with nothing but hand gestures.</p></div>
+  <div class="disc">
+
+    <div class="idea-grid">
+    <div class="prose">
+      <h3>The Idea</h3>
+      <p>My pitch was simple: build a robot car that I could drive using only my hands, with no remote, no phone, and no physical controller. I wanted a project that would connect the two sides of computer engineering I care about most: software that understands signals from the real world, and hardware that acts on them. A gesture-controlled car needed both. It needed computer vision to read my hand, networking to send commands, and embedded programming to turn those commands into motor movement.</p>
+    </div>
+    <figure class="photo">
+      <img src="car-top.jpg" alt="Top view of my assembled robot car: ESP32-CAM board at the front, 3.7V battery in the middle, and the motor driver board with power switch, USB-C port, and battery level lights at the back, between two wheels" width="1000" height="1333" loading="lazy">
+      <figcaption>My assembled car: the ESP32-CAM board (front), 3.7V battery (middle), and motor driver board (back). Photo by me.</figcaption>
+    </figure>
+    </div>
+
+    <figure>
+      <div class="diagram">
+        <svg class="wide" viewBox="0 0 900 230" role="img" aria-label="System architecture: MacBook webcam frames go to MediaPipe gesture recognition, then Python control logic computes wheel speeds and sends them over UDP Wi-Fi to the ESP32 on the car, which sends I2C commands to a helper chip that drives the H-bridge and two DC motors. A 0.5 second timeout stops the car if commands stop.">
+          <defs><marker id="dah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-arrow"/></marker></defs>
+          <text x="20" y="24" class="s-tm">ON MY MACBOOK (PYTHON)</text>
+          <text x="560" y="24" class="s-tm">ON THE CAR (C++ / ESP32)</text>
+          <rect x="20" y="40" width="120" height="70" rx="8" class="s-box"/><text x="80" y="70" text-anchor="middle" class="s-tb">Webcam</text><text x="80" y="90" text-anchor="middle" class="s-tm">~30 FPS</text>
+          <rect x="170" y="40" width="150" height="70" rx="8" class="s-blue"/><text x="245" y="70" text-anchor="middle" class="s-tb">MediaPipe</text><text x="245" y="90" text-anchor="middle" class="s-tm">21 hand landmarks</text>
+          <rect x="350" y="40" width="160" height="70" rx="8" class="s-hi"/><text x="430" y="66" text-anchor="middle" class="s-tb">Control logic</text><text x="430" y="84" text-anchor="middle" class="s-tm">debounce · speed</text><text x="430" y="98" text-anchor="middle" class="s-tm">→ left/right wheel</text>
+          <rect x="560" y="40" width="130" height="70" rx="8" class="s-blue"/><text x="625" y="70" text-anchor="middle" class="s-tb">ESP32</text><text x="625" y="90" text-anchor="middle" class="s-tm">Wi-Fi access point</text>
+          <rect x="720" y="40" width="160" height="70" rx="8" class="s-box"/><text x="800" y="66" text-anchor="middle" class="s-tb">Helper chip</text><text x="800" y="84" text-anchor="middle" class="s-tm">PWM → H-bridge</text><text x="800" y="98" text-anchor="middle" class="s-tm">2 DC motors</text>
+          <path d="M140 75 H166" class="s-wire" marker-end="url(#dah)"/>
+          <path d="M320 75 H346" class="s-wire" marker-end="url(#dah)"/>
+          <path d="M510 75 H556" class="s-wire" marker-end="url(#dah)"/>
+          <path d="M690 75 H716" class="s-wire" marker-end="url(#dah)"/>
+          <text x="533" y="62" text-anchor="middle" class="s-tm">UDP</text>
+          <text x="703" y="62" text-anchor="middle" class="s-tm">I2C</text>
+          <line x1="535" y1="30" x2="535" y2="130" class="s-grid" stroke-dasharray="4 4"/>
+          <rect x="560" y="150" width="320" height="56" rx="8" class="s-hi"/>
+          <text x="720" y="174" text-anchor="middle" class="s-tb">Failsafe</text><text x="720" y="193" text-anchor="middle" class="s-tm">no command for 0.5 s → motors stop</text>
+          <rect x="20" y="150" width="490" height="56" rx="8" class="s-box"/>
+          <text x="265" y="174" text-anchor="middle" class="s-tb">Message format: "210,190"</text><text x="265" y="193" text-anchor="middle" class="s-tm">signed left/right wheel speeds, sent every frame, no waiting for replies</text>
+        </svg>
+      </div>
+      <figcaption>How a hand gesture becomes motor movement.</figcaption>
+    </figure>
+
+    <div class="gestures" aria-label="Gesture controls">
+      <div class="g"><b>Open palm</b><span>Forward (closer hand = faster)</span></div>
+      <div class="g"><b>Fist</b><span>Stop, instantly</span></div>
+      <div class="g"><b>One finger</b><span>Turn left in place</span></div>
+      <div class="g"><b>Two fingers</b><span>Turn right in place</span></div>
+      <div class="g"><b>Thumbs down</b><span>Backward</span></div>
+    </div>
+
+    <figure>
+      <div class="shots">
+        <figure><img src="g-forward.jpg" alt="My program recognizing an open palm and sending FORWARD, with wheel speeds, connection status, FPS, and a speed bar" width="900" height="675" loading="lazy"><figcaption>Open palm → <b>FORWARD</b>. Speed comes from hand distance, and the wheels get slightly different speeds to correct drift.</figcaption></figure>
+        <figure><img src="g-left.jpg" alt="My program recognizing one finger pointing up and sending LEFT, with the wheels spinning in opposite directions" width="900" height="675" loading="lazy"><figcaption>One finger → <b>LEFT</b>. The wheels spin in opposite directions to turn in place.</figcaption></figure>
+        <figure><img src="g-stop.jpg" alt="My program recognizing a closed fist and sending STOP, with both wheels at zero" width="900" height="675" loading="lazy"><figcaption>Fist → <b>STOP</b>. Both wheels go to zero instantly.</figcaption></figure>
+      </div>
+      <figcaption>Screenshots of my program running: MediaPipe tracks 21 points on my hand (green dots), shows the gesture and its confidence, the command, each wheel's speed, connection status, and frames per second.</figcaption>
+    </figure>
+
+    <div class="prose">
+      <h3>The Process</h3>
+      <p>I started by assembling a Keyestudio ESP32-CAM smart car kit, setting up the Arduino IDE, and uploading my first program, which simply blinked the headlight. Next I drove the motors over I2C, then turned the ESP32 into its own Wi-Fi network with a small web server so I could drive the car from a browser. On my laptop, I built gesture recognition in Python with Google MediaPipe and OpenCV and mapped each gesture to a command.</p>
+      <p>From there, the project became about making it feel good to drive. I moved from HTTP to UDP, wrote my own C++ motor functions so each wheel could be controlled independently, added speed control based on how close my hand is to the camera, and refactored my Python into clean classes with a safety stop that runs even if the program crashes.</p>
+    </div>
+
+    <figure>
+      <div class="diagram">
+        <svg class="wide" viewBox="-40 0 980 170" role="img" aria-label="Development timeline: assemble kit and blink LED; drive motors over I2C; Wi-Fi control with HTTP; gesture recognition with MediaPipe; switch to UDP; custom wheel control and drift correction; hand-distance speed and refactor.">
+          <line x1="40" y1="60" x2="880" y2="60" class="s-wire"/>
+          <circle cx="40" cy="60" r="9" class="s-hi"/><circle cx="180" cy="60" r="9" class="s-hi"/><circle cx="320" cy="60" r="9" class="s-hi"/><circle cx="460" cy="60" r="9" class="s-hi"/><circle cx="600" cy="60" r="9" class="s-hi"/><circle cx="740" cy="60" r="9" class="s-hi"/><circle cx="880" cy="60" r="9" class="s-hi"/>
+          <text x="40" y="34" text-anchor="middle" class="s-tm">1</text><text x="180" y="34" text-anchor="middle" class="s-tm">2</text><text x="320" y="34" text-anchor="middle" class="s-tm">3</text><text x="460" y="34" text-anchor="middle" class="s-tm">4</text><text x="600" y="34" text-anchor="middle" class="s-tm">5</text><text x="740" y="34" text-anchor="middle" class="s-tm">6</text><text x="880" y="34" text-anchor="middle" class="s-tm">7</text>
+          <text x="40" y="96" text-anchor="middle" class="s-tb">Assemble</text><text x="40" y="114" text-anchor="middle" class="s-t">blink LED</text>
+          <text x="180" y="96" text-anchor="middle" class="s-tb">Motors</text><text x="180" y="114" text-anchor="middle" class="s-t">over I2C</text>
+          <text x="320" y="96" text-anchor="middle" class="s-tb">Wi-Fi control</text><text x="320" y="114" text-anchor="middle" class="s-t">HTTP server</text>
+          <text x="460" y="96" text-anchor="middle" class="s-tb">Gestures</text><text x="460" y="114" text-anchor="middle" class="s-t">MediaPipe</text>
+          <text x="600" y="96" text-anchor="middle" class="s-tb">UDP</text><text x="600" y="114" text-anchor="middle" class="s-t">faster control</text>
+          <text x="740" y="96" text-anchor="middle" class="s-tb">Wheel control</text><text x="740" y="114" text-anchor="middle" class="s-t">drift correction</text>
+          <text x="880" y="96" text-anchor="middle" class="s-tb">Speed + polish</text><text x="880" y="114" text-anchor="middle" class="s-t">hand distance</text>
+        </svg>
+      </div>
+      <figcaption>How the project progressed over the semester.</figcaption>
+    </figure>
+
+    <div class="prose">
+      <h3>Successes and Failures</h3>
+      <p><strong>The biggest problem: the car wasn't responsive enough to drive.</strong> Once gesture control worked, the car technically followed my hand, but it didn't feel drivable. There was a noticeable delay between my gesture and the car reacting, and the video on my laptop would freeze for a moment every time a command went out. I traced the cause to how I was sending commands. With HTTP, my program sent a request to the car and then waited for a reply before it could do anything else, including processing the next video frame. Every command blocked the whole loop.</p>
+      <p>I first tried to speed up HTTP by reusing the same connection, keeping the ESP32's Wi-Fi from going to sleep, and lowering the webcam resolution. That helped, but it didn't fix the root problem. So I rebuilt the communication over UDP. I designed a simple message format of two signed wheel speeds, like "210,190," and sent one every frame without waiting for a reply. The car sends back a short "ok" that my program reads without blocking, so I can still show whether the car is connected. Switching to UDP removed the freezes and cut control latency from roughly 300 ms to about 100 ms, and the car finally felt like something I could actually drive.</p>
+      <p>Because UDP doesn't guarantee every message arrives, I added safety features to make up for it: the car stops on its own if no command arrives within 0.5 seconds, and my program sends several stop messages when it exits.</p>
+      <p>Other lessons from testing:</p>
+      <ul class="plain">
+        <li><strong>Jerky driving.</strong> Gestures flickered between frames, so the car stuttered. I added debouncing: stop instantly, but only start moving after 3 steady frames.</li>
+        <li><strong>Drifting to one side.</strong> The two motors weren't identical, and the mismatch was different at low and high speeds, so I calibrated both and made the drift correction change with speed.</li>
+        <li><strong>Ideas I dropped.</strong> I built speed control by counting fingers and steering by hand position, but neither felt natural when I tested them, so I kept gesture steering and used hand distance for speed instead.</li>
+      </ul>
+    </div>
+
+    <div class="prose">
+      <h3>ECE Skills Gained</h3>
+      <div class="tags">
+        <span class="tag">Embedded C++ (ESP32)</span><span class="tag">PWM motor speed control</span><span class="tag">H-bridge direction control</span><span class="tag">I2C communication</span><span class="tag">GPIO</span><span class="tag">UART / serial debugging</span><span class="tag">Wi-Fi access points</span><span class="tag">HTTP vs. UDP trade-offs</span><span class="tag">Computer vision (MediaPipe, OpenCV)</span><span class="tag">Debouncing &amp; smoothing</span><span class="tag">Calibration</span><span class="tag">Failsafe design</span>
+      </div>
+      <p>The skill I value most is debugging a whole system. When the car misbehaved, the cause could be in the camera, the gesture model, my Python logic, the network, the firmware, or the motors themselves. I learned to isolate each piece and test it on its own.</p>
+    </div>
+
+    <div class="prose">
+      <h3>Final Thoughts</h3>
+      <p>This project showed me how much I enjoy the point where software meets hardware. Seeing a hand gesture on my laptop turn into a real car moving across the floor made concepts like PWM, I2C, and network latency feel concrete instead of abstract. It strengthened my interest in my threads, Computing Hardware &amp; Emerging Architecture and Signal &amp; Information Processing, because the hardest problems were about processing a noisy real-world signal quickly and turning it into reliable physical motion.</p>
+      <p>I plan to keep building on it: publishing the code on GitHub, designing a better gesture for a 180° spin, measuring end-to-end latency formally, and possibly streaming live video from the car's own camera.</p>
+    </div>
+
+  </div>
+</section>
+
 <section id="projects">
   <div class="sec-head"><p class="label">Technical projects</p><h2>Things I have built</h2></div>
   <div class="entries">
@@ -338,31 +478,7 @@ footer{padding-block:28px 40px;font-size:.85rem;color:var(--muted);font-family:v
     <article class="entry">
       <div class="text">
         <div>
-          <div class="entry-head"><h3>Discovery Project: Robot Car</h3><span class="status">In progress · Fall 2026</span></div>
-          <p class="role">ECE Discovery Project</p>
-        </div>
-        <p>For my Discovery Project this semester, I am designing and building a robot car. I have ordered the parts and am now moving into assembly and programming. This feature will be completed before the Discovery Project Showcase with a full write-up covering the problem, the design process, and the results, along with photos and video I take of the car.</p>
-      </div>
-      <div class="figs">
-        <figure>
-          <div class="diagram">
-            <svg viewBox="0 0 440 150" role="img" aria-label="Project timeline: plan, order parts, build, program and test, showcase. The project is currently between ordering parts and building.">
-              <line x1="40" y1="70" x2="400" y2="70" class="s-wire"/>
-              <line x1="40" y1="70" x2="175" y2="70" style="stroke:var(--accent);stroke-width:3"/>
-              <circle cx="40" cy="70" r="9" class="s-hi"/><circle cx="130" cy="70" r="9" class="s-hi"/><circle cx="220" cy="70" r="9" class="s-box"/><circle cx="310" cy="70" r="9" class="s-box"/><circle cx="400" cy="70" r="9" class="s-box"/>
-              <text x="40" y="104" text-anchor="middle" class="s-t">Plan</text><text x="130" y="104" text-anchor="middle" class="s-t">Order parts</text><text x="220" y="104" text-anchor="middle" class="s-t">Build</text><text x="310" y="104" text-anchor="middle" class="s-t">Program &amp; test</text><text x="400" y="104" text-anchor="middle" class="s-t">Showcase</text>
-              <text x="175" y="44" text-anchor="middle" class="s-tm">we are here</text><path d="M175 50 V60" class="s-wire"/>
-            </svg>
-          </div>
-          <figcaption>Project progress so far.</figcaption>
-        </figure>
-      </div>
-    </article>
-
-    <article class="entry">
-      <div class="text">
-        <div>
-          <div class="entry-head"><h3>Wildlife Species Detection AI Model</h3><span class="meta">Sep 2023 – Mar 2024</span></div>
+          <div class="entry-head"><h3>Wildlife Species Detection AI Model</h3><span class="meta">Sep 2025 – Mar 2026</span></div>
           <p class="role">Computer vision research with a Stanford PhD student</p>
         </div>
         <p><strong>The problem.</strong> Camera traps produce thousands of wildlife photos, and sorting them by species takes researchers a long time.</p>
@@ -442,7 +558,7 @@ footer{padding-block:28px 40px;font-size:.85rem;color:var(--muted);font-family:v
     <div class="prose">
       <p>My long-term goal is to become a machine learning engineer who builds AI systems that are fast, efficient, and reliable in the real world. Many of the most exciting uses of AI, from wildlife cameras to robots, depend on processing signals from the physical world and running models on limited hardware. I want to be the kind of engineer who understands the whole path, from the raw signal, to the model, to the chip it runs on.</p>
       <p><strong>Building the foundation.</strong> In Spring 2027, I am taking Digital Design Lab (ECE 2031), Programming for Hardware/Software Systems (ECE 2035), Introduction to Signal Processing (ECE 2026), and Statistics and Applications (ISYE 3770). Together they give me the core tools of my two threads: digital hardware, low-level programming, signals, and the probability and statistics behind machine learning.</p>
-      <p><strong>Gaining experience.</strong> This year I am applying for Summer 2027 internships in AI, machine learning, and data. My goal is to work on a production machine learning team and build on what I learned at ChainSys. I am also finishing my Discovery Project robot car, which gives me hands-on experience combining hardware and software.</p>
+      <p><strong>Gaining experience.</strong> This year I am applying for Summer 2027 internships in AI, machine learning, and data. My goal is to work on a production machine learning team and build on what I learned at ChainSys. My Discovery Project, a gesture-controlled robot car, gave me hands-on experience combining hardware and software, and I plan to keep extending it.</p>
       <p><strong>Going deeper.</strong> From 2027 to 2028, I will take upper-level courses in machine learning, digital signal processing, and computer architecture through my threads. I plan to keep adding projects to this portfolio that connect these areas.</p>
       <p><strong>After graduation.</strong> After graduating in May 2028, I want to start my career as a machine learning engineer, working on systems where models meet real-world signals and hardware.</p>
     </div>
