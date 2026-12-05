@@ -478,6 +478,41 @@ ul.plain li::marker{color:var(--accent)}
     <article class="entry">
       <div class="text">
         <div>
+          <div class="entry-head"><h3>Georgia Tech VIP: Robot Learning for Manipulation</h3><span class="meta">Aug 2026 – Present</span></div>
+          <p class="role">Undergraduate researcher · Vertically Integrated Projects</p>
+        </div>
+        <p><strong>The problem.</strong> For a robot arm to follow an instruction like “pick up the cup,” it first has to understand the scene in front of it: what each object is, where it is, and whether the arm can reach it.</p>
+        <p><strong>The process.</strong> On a 4-member team working with the reBot arm, I lead perception development for EgoMap. I prototyped a computer vision pipeline that detects and tracks 6 object classes across about 2,000 first-person video frames, and built 3D scene graphs for about 30 tabletop scenes that record object identities, spatial relationships, and reachability. I also write Python robot-control and data-collection scripts with ROS 2 and the Dynamixel SDK, simulate the arm in MuJoCo, and run vision-language-action (VLA) model workloads on GPU servers using Apptainer containers.</p>
+        <p><strong>The outcome.</strong> The scene graphs give the team a structured picture of each scene that manipulation policies can build on, connecting our perception work with the VLA research track toward language-guided manipulation.</p>
+        <div class="tags"><span class="tag">Computer vision</span><span class="tag">3D scene graphs</span><span class="tag">ROS 2</span><span class="tag">MuJoCo</span><span class="tag">Dynamixel SDK</span><span class="tag">Python</span><span class="tag">Apptainer</span></div>
+      </div>
+      <div class="figs">
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 440 210" role="img" aria-label="EgoMap pipeline: first-person video frames go to object detection and tracking for 6 classes, which builds a 3D scene graph of objects, relationships and reachability, which the robot arm uses for manipulation">
+              <defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-arrow"/></marker></defs>
+              <rect x="20" y="36" width="64" height="48" rx="5" class="s-box"/><rect x="14" y="42" width="64" height="48" rx="5" class="s-box"/><rect x="8" y="48" width="64" height="48" rx="5" class="s-blue"/>
+              <text x="44" y="122" text-anchor="middle" class="s-tm">~2,000 frames</text>
+              <path d="M92 72 H112" class="s-wire" marker-end="url(#ah4)"/>
+              <rect x="118" y="40" width="96" height="64" rx="8" class="s-hi"/><text x="166" y="68" text-anchor="middle" class="s-tb">detect + track</text><text x="166" y="86" text-anchor="middle" class="s-tm">6 classes</text>
+              <path d="M218 72 H238" class="s-wire" marker-end="url(#ah4)"/>
+              <line x1="268" y1="50" x2="304" y2="86" class="s-wire"/><line x1="304" y1="86" x2="268" y2="104" class="s-wire"/><line x1="268" y1="50" x2="268" y2="104" class="s-wire"/>
+              <circle cx="268" cy="50" r="9" class="s-hi"/><circle cx="304" cy="86" r="9" class="s-blue"/><circle cx="268" cy="104" r="9" class="s-blue"/>
+              <text x="286" y="134" text-anchor="middle" class="s-tm">3D scene graph</text>
+              <path d="M320 72 H340" class="s-wire" marker-end="url(#ah4)"/>
+              <rect x="346" y="40" width="84" height="64" rx="8" class="s-box"/><text x="388" y="68" text-anchor="middle" class="s-tb">reBot arm</text><text x="388" y="86" text-anchor="middle" class="s-tm">ROS 2</text>
+              <line x1="8" y1="160" x2="432" y2="160" class="s-grid"/>
+              <text x="8" y="184" class="s-tm">nodes = objects</text><text x="432" y="184" text-anchor="end" class="s-tm">edges = relations + reachability</text>
+            </svg>
+          </div>
+          <figcaption>How EgoMap turns first-person video into a scene the robot arm can act on.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="text">
+        <div>
           <div class="entry-head"><h3>Wildlife Species Detection AI Model</h3><span class="meta">Sep 2025 – Mar 2026</span></div>
           <p class="role">Computer vision research with a Stanford PhD student</p>
         </div>
@@ -545,9 +580,9 @@ ul.plain li::marker{color:var(--accent)}
   </div>
 
   <div class="skills">
-    <div class="skill-col"><h3>Programming &amp; tools</h3><div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">AWS</span><span class="tag">Git</span><span class="tag">Unix command line</span></div></div>
+    <div class="skill-col"><h3>Programming &amp; tools</h3><div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">AWS</span><span class="tag">Git</span><span class="tag">Unix command line</span><span class="tag">Apptainer</span></div></div>
     <div class="skill-col"><h3>Machine learning &amp; data</h3><div class="tags"><span class="tag">scikit-learn</span><span class="tag">TensorFlow</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Optuna</span><span class="tag">MLflow</span><span class="tag">Evidently AI</span><span class="tag">OpenAI API</span><span class="tag">Jupyter</span></div></div>
-    <div class="skill-col"><h3>Hardware</h3><div class="tags"><span class="tag">Circuit design</span><span class="tag">Logic design</span><span class="tag">Multisim</span><span class="tag">Soldering</span><span class="tag">Multimeters</span></div></div>
+    <div class="skill-col"><h3>Hardware &amp; robotics</h3><div class="tags"><span class="tag">ROS 2</span><span class="tag">MuJoCo</span><span class="tag">Dynamixel SDK</span><span class="tag">ESP32</span><span class="tag">Circuit design</span><span class="tag">Logic design</span><span class="tag">Multisim</span><span class="tag">Soldering</span><span class="tag">Multimeters</span></div></div>
   </div>
 </section>
 
